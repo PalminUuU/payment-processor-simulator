@@ -1,0 +1,615 @@
+{
+	"info": {
+		"_postman_id": "4186f9b6-9f5c-4dda-86af-471715f5512c",
+		"name": "Full Stack Payment Collections",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20154518",
+		"_collection_link": "https://lively-rocket-444592.postman.co/workspace/Team-Workspace~a03fa991-373a-4e0d-8815-4eb256a96721/collection/20154518-4186f9b6-9f5c-4dda-86af-471715f5512c?action=share&source=collection_link&creator=20154518"
+	},
+	"item": [
+		{
+			"name": "Obtener Llaves",
+			"item": [
+				{
+					"name": "Llaves",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"",
+									"if (pm.response.code === 200) {",
+									"    const res = pm.response.json();",
+									"    pm.collectionVariables.set(\"id_acceso\", res.idAcceso);",
+									"    pm.collectionVariables.set(\"llave_privada\", res.accesoPrivado);",
+									"    pm.collectionVariables.set(\"llave_publica\", res.accesoPublico);",
+									"",
+									"    console.log(\"✅ Variables actualizadas exitosamente:\");",
+									"    console.log(\"id_acceso:\", res.idAcceso);",
+									"    console.log(\"llave_publica:\", res.accesoPublico);",
+									"    console.log(\"llave_privada:\", res.accesoPrivado);",
+									"} else {",
+									"    console.error(\"❌ Error: La respuesta no fue exitosa. Código:\", pm.response.code);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url_llaves}}/cards/security/v1/llaves",
+							"host": [
+								"{{url_llaves}}"
+							],
+							"path": [
+								"cards",
+								"security",
+								"v1",
+								"llaves"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Obtiene Una Serie de Llaves para manejar la encriptacion en los servicios que lka requieren"
+		},
+		{
+			"name": "Gestión de Usuarios",
+			"item": [
+				{
+					"name": "Crear Usuarios",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"Daniel Palma\",\n    \"correo\": \"danypalma@gmail.com\",\n    \"telefono\": \"897056795\",\n    \"password\": \"smdklfasdflasmdflasflkas\"\n}"
+						},
+						"url": {
+							"raw": "{{url_usuarios}}/cards/users-manage/v1/users",
+							"host": [
+								"{{url_usuarios}}"
+							],
+							"path": [
+								"cards",
+								"users-manage",
+								"v1",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Usuario",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"Daniel Palma\",\n    \"password\": \"smdklfasdflasmdflasflkas\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url_usuarios}}/cards/users-manage/v1/users/login",
+							"host": [
+								"{{url_usuarios}}"
+							],
+							"path": [
+								"cards",
+								"users-manage",
+								"v1",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Modificar Usuario",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"Daniel P. Updated\",\n    \"correo\": \"daniel.actualizado@example.com\",\n    \"telefono\": \"5511122233\",\n    \"password\": \"nuevaClaveSegura\"\n}"
+						},
+						"url": {
+							"raw": "{{url_usuarios}}/cards/users-manage/v1/users/68848edf86e3628d34948022",
+							"host": [
+								"{{url_usuarios}}"
+							],
+							"path": [
+								"cards",
+								"users-manage",
+								"v1",
+								"users",
+								"68848edf86e3628d34948022"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Borrar Usuario",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{url_usuarios}}/cards/users-manage/v1/users/68848edf86e3628d34948022",
+							"host": [
+								"{{url_usuarios}}"
+							],
+							"path": [
+								"cards",
+								"users-manage",
+								"v1",
+								"users",
+								"68848edf86e3628d34948022"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "En esta Carpeta encontramos todas los enspoints para gestionar a un usuario, estos endpoints carecen de proteccion para que puedamos ver en accion como nos contesta un servicio con encriptacion y uno sin encriptación, podemos enviar en este caso las solicitudes de forma directa",
+			"auth": {
+				"type": "noauth"
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Transacciones",
+			"item": [
+				{
+					"name": "Enviar Pago",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// 1. Obtenemos el body original",
+									"const toEncryptBody = JSON.parse(pm.request.body.raw);",
+									"console.log('📤 Request Body Original:', toEncryptBody);",
+									"",
+									"// 2. Extraemos campos a encriptar y los no cifrables",
+									"const {",
+									"    numeroTarjeta,",
+									"    mesCaducidad,",
+									"    añoCaducidad,",
+									"    cvv,",
+									"    nombreCompleto,",
+									"    direccionFacturacion,",
+									"    monto,",
+									"    ...unencryptedBody",
+									"} = toEncryptBody;",
+									"",
+									"// 3. Verificamos si hay llave pública disponible",
+									"const publicKey = pm.collectionVariables.get('llave_publica');",
+									"if (!publicKey) {",
+									"    console.error(\"❌ No se encontró la llave pública en la variable de colección.\");",
+									"    return;",
+									"}",
+									"",
+									"// 4. Preparamos payload para cifrado",
+									"const cryptoPayload = {",
+									"    publicKey: publicKey,",
+									"    data: {",
+									"        numeroTarjeta,",
+									"        mesCaducidad,",
+									"        añoCaducidad,",
+									"        cvv,",
+									"        nombreCompleto,",
+									"        direccionFacturacion,",
+									"        monto",
+									"    }",
+									"};",
+									"",
+									"// 5. Definimos la solicitud a util/encryptRSAOAEP",
+									"const cryptoRequest = {",
+									"    url: `${pm.collectionVariables.get('url_llaves')}/cards/security/v1/util/encryptRSAOAEP`,",
+									"    method: 'POST',",
+									"    header: {",
+									"        'Content-Type': 'application/json'",
+									"    },",
+									"    body: {",
+									"        mode: 'raw',",
+									"        raw: JSON.stringify(cryptoPayload)",
+									"    }",
+									"};",
+									"",
+									"// 6. Llamamos y actualizamos el body cuando llegan los campos encriptados",
+									"pm.sendRequest(cryptoRequest, (err, res) => {",
+									"    if (err) {",
+									"        console.error(\"❌ Error al llamar al microservicio de cifrado:\", err);",
+									"        return;",
+									"    }",
+									"",
+									"    // Verificamos y extraemos la respuesta",
+									"    const data = res.json();",
+									"    console.log(\"📥 Respuesta del servicio de cifrado:\", data);",
+									"",
+									"    // Soportamos respuesta con o sin 'resultado'",
+									"    const encryptedFields = data.resultado ?? data;",
+									"",
+									"    if (!encryptedFields || Object.keys(encryptedFields).length === 0) {",
+									"        console.error(\"⚠️ No se recibieron campos encriptados. Verifica el backend.\");",
+									"        return;",
+									"    }",
+									"",
+									"    // 7. Unimos los campos encriptados con los campos no cifrables (como idEmisor)",
+									"    const finalEncryptedBody = {",
+									"        ...unencryptedBody,",
+									"        ...encryptedFields",
+									"    };",
+									"",
+									"    console.log('✅ Final Encrypted Body listo para envío:', finalEncryptedBody);",
+									"",
+									"    // 8. Actualizamos el body de la request original en Postman",
+									"    pm.request.body.update({",
+									"        mode: \"raw\",",
+									"        raw: JSON.stringify(finalEncryptedBody),",
+									"        options: {",
+									"            raw: {",
+									"                language: \"json\"",
+									"            }",
+									"        }",
+									"    });",
+									"});",
+									"",
+									"setTimeout(() => {}, 2000);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-id-acceso",
+								"value": "{{id_acceso}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idEmisor\": 1,\n  \"numeroTarjeta\": \"4111111111111111\",\n  \"mesCaducidad\": \"01\",\n  \"añoCaducidad\": \"2034\",\n  \"cvv\": \"123\",\n  \"nombreCompleto\": \"Daniel Palma\",\n  \"direccionFacturacion\": \"Av. Reforma 123, CDMX, México\",\n  \"monto\": \"20.33\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url_transacciones}}/cards/transactions/v1/payments",
+							"host": [
+								"{{url_transacciones}}"
+							],
+							"path": [
+								"cards",
+								"transactions",
+								"v1",
+								"payments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Recargar Fondos",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// 1. Obtenemos el body original",
+									"const toEncryptBody = JSON.parse(pm.request.body.raw);",
+									"console.log('📤 Request Body Original:', toEncryptBody);",
+									"",
+									"// 2. Extraemos campos a encriptar y los no cifrables",
+									"const {",
+									"    numeroTarjeta,",
+									"    monto,",
+									"    ...unencryptedBody",
+									"} = toEncryptBody;",
+									"",
+									"// 3. Verificamos si hay llave pública disponible",
+									"const publicKey = pm.collectionVariables.get('llave_publica');",
+									"if (!publicKey) {",
+									"    console.error(\"❌ No se encontró la llave pública en la variable de colección.\");",
+									"    return;",
+									"}",
+									"",
+									"// 4. Preparamos payload para cifrado",
+									"const cryptoPayload = {",
+									"    publicKey: publicKey,",
+									"    data: {",
+									"        numeroTarjeta,",
+									"        monto",
+									"    }",
+									"};",
+									"",
+									"// 5. Definimos la solicitud a util/encryptRSAOAEP",
+									"const cryptoRequest = {",
+									"    url: `${pm.collectionVariables.get('url_llaves')}/cards/security/v1/util/encryptRSAOAEP`,",
+									"    method: 'POST',",
+									"    header: {",
+									"        'Content-Type': 'application/json'",
+									"    },",
+									"    body: {",
+									"        mode: 'raw',",
+									"        raw: JSON.stringify(cryptoPayload)",
+									"    }",
+									"};",
+									"",
+									"// 6. Llamamos y actualizamos el body cuando llegan los campos encriptados",
+									"pm.sendRequest(cryptoRequest, (err, res) => {",
+									"    if (err) {",
+									"        console.error(\"❌ Error al llamar al microservicio de cifrado:\", err);",
+									"        return;",
+									"    }",
+									"",
+									"    // Verificamos y extraemos la respuesta",
+									"    const data = res.json();",
+									"    console.log(\"📥 Respuesta del servicio de cifrado:\", data);",
+									"",
+									"    // Soportamos respuesta con o sin 'resultado'",
+									"    const encryptedFields = data.resultado ?? data;",
+									"",
+									"    if (!encryptedFields || Object.keys(encryptedFields).length === 0) {",
+									"        console.error(\"⚠️ No se recibieron campos encriptados. Verifica el backend.\");",
+									"        return;",
+									"    }",
+									"",
+									"    // 7. Unimos los campos encriptados con los campos no cifrables (como idEmisor)",
+									"    const finalEncryptedBody = {",
+									"        ...unencryptedBody,",
+									"        ...encryptedFields",
+									"    };",
+									"",
+									"    console.log('✅ Final Encrypted Body listo para envío:', finalEncryptedBody);",
+									"",
+									"    // 8. Actualizamos el body de la request original en Postman",
+									"    pm.request.body.update({",
+									"        mode: \"raw\",",
+									"        raw: JSON.stringify(finalEncryptedBody),",
+									"        options: {",
+									"            raw: {",
+									"                language: \"json\"",
+									"            }",
+									"        }",
+									"    });",
+									"});",
+									"",
+									"setTimeout(() => {}, 2000);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "x-id-acceso",
+								"value": "{{id_acceso}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"numeroTarjeta\": \"4111111111111111\",\n  \"monto\": \"20.33\"\n}"
+						},
+						"url": {
+							"raw": "{{url_transacciones}}/cards/transactions/v1/reloads",
+							"host": [
+								"{{url_transacciones}}"
+							],
+							"path": [
+								"cards",
+								"transactions",
+								"v1",
+								"reloads"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar Transacción",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer TU_TOKEN"
+							},
+							{
+								"key": "x-id-acceso",
+								"value": "PEGAR_ID_ACCESO"
+							}
+						],
+						"url": {
+							"raw": "{{url_transacciones}}/cards/transactions/v1/validate/{transaccion_id}",
+							"host": [
+								"{{url_transacciones}}"
+							],
+							"path": [
+								"cards",
+								"transactions",
+								"v1",
+								"validate",
+								"{transaccion_id}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "En esta Carpeta encontramos todas los enspoints para realizar transacciones, estos endpoints estan protegidos con encriptacion RSAOP, se debe enciar un x-id-acceso valido obtenido del api de seguridad, poteriormente enviar los datos cifrados segun se requiera y desencriptar los que se encuentran encriptados en el response, toda la configuracion para realizar el envio de datos ecriptados ya esta lista."
+		},
+		{
+			"name": "Encriptacion",
+			"item": [
+				{
+					"name": "Encrypt RSAOAEP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"data\": [\r\n      {\r\n    \"monto\": \"5000\",\r\n    \"correoElectronico\": \"example@gmail.com\",\r\n    \"numeroTelefono\": \"5567686568\"\r\n}\r\n    ],\r\n    \"publicKey\": \"{{llave_publica}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url_llaves}}/cards/security/v1/util/encryptRSAOAEP",
+							"host": [
+								"{{url_llaves}}"
+							],
+							"path": [
+								"cards",
+								"security",
+								"v1",
+								"util",
+								"encryptRSAOAEP"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Decrypt RSAOAEP Copy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"data\": {\r\n        \"idTransaccion\": \"FirUDZ8ZK3yeKQF9IJscZpEH46v6PPRDkVC2489wLxNMgHteb/Vlts20qMRce6XQEHGGVufLTEOTlQOrXvQxFWDO9I3dQvFQ6IUZwzkGEZg3geIUvgw2c2aI1wXpW46xgejVm4s+aGaO5ZQp4ZRhLxeuD3FeUFCkELhhBFfGJ2cI+dEjvTtKAy5XF0jLfO+LJV6YbEpKuy3CP7xNGJTtto/nLui6ZR829oAmJtaNfMTxLxMH6n98FcET86/aRdTf8BvmKiSR5EKsPZ17l39nJ8DHp9V9B8G7uIEFPNShRugFoK/JryzxCaOutBMj5LHC9v43+kDv30jVnEhZswpsug==\",\r\n        \"fechaHoraTransaccion\": \"U2KkE4W96IAU9/wwX4mq2cbZMxAqzOBr3AyQ3FOyLS0Sf0SfKeh2fKucWxSRo3YAtypN3g+sdnExfmnolHxzkhNqA7PJbHbGWV8uopZxUOjH4cb0dLFpCXg925GYgc13zCrlM5VS78BsIqHhl2NJbG2H+bUkMIHqGB+FN7ERkoxYGpXKt78KpKXrvgrLb673v0YO6xwa3svufrNKkZecaMNdcnLrCrfSFzK7ySQTS91htZW5wykSYkZKPHrVmsbUBnBzsbqya7ZcfuBuhUyyUywGRGAdy1wqO46G0gktXBkhZghYUQHefAe+sKVLOqwm7CYSUE1gziqr+no3lBPQaA==\",\r\n        \"monto\": \"DE0cJIqSTr7axIWwRpxTNgb0QfcMHvBrdrQEXV0N5Mdsvf4HlDGcDXppxCQAaw8sjsHFCv8lxOfbUpvMRHPvjj8buS8Oby8Mj5V2o6lxt2Zvg0AUZFRT/bp+PozVgRaq+vxGBtScZpj7RU5bM7OAA1x66XFGIDAwt1FV+YIKEcZaLI9k9fta+9b50+7krf1Yr5KT/308SmEtO/hkNPrW0xOVMKfItElDj2apdLKioN9Cjt2o5dSyAj1A7Cy4nKZ7gmJBCexG2OqUjR4Ntur7BsDWQ+6Zqyzkl7O3eiMZMGp8Kg5NUbcgTPnG4CXSew4lXHZFDZTQr5GZvfwgIfF+IQ==\",\r\n        \"destinatario\": \"buydP9Tisre1HopZUEwc5KRTWaUaKJ/rS3rfy7ZNSYcXA6vhqrvYVh8uGQi2/qh2xRpg6ftbxBHuG3kj9AKP2p0QuqST072u2zCo03PY3n/dob+4bzkVKDyiTnhM9EhfCGCbd4PDIOakHl1bUJVIqTZOO1qYZZ9580BOv5wgpTuVExo0ju9T2ebeela4lUgR4y33bWkAdAjxrnn/TMxtw2lJlg5QhvR4PKHOJr0IwUj0yQGJVyiCFsjpPLZFddzFpLPA9y34JGebWZkNs+52nEp22M4cRAyrJE9mPzs/sJyzDxN9HFJsCtAjg+Io5f/cPNz6pNG2AE9o9rGnrVLnkQ==\"\r\n    },\r\n    \"privateKey\": \"{{llave_privada}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url_llaves}}/cards/security/v1/util/decryptRSAOAEP",
+							"host": [
+								"{{url_llaves}}"
+							],
+							"path": [
+								"cards",
+								"security",
+								"v1",
+								"util",
+								"decryptRSAOAEP"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "En este folden encontramos ejemplos de uso de encriptacion con apis expuestas en los servicios, es meramente visual para ejemplos de funcionamiento."
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url_llaves",
+			"value": "http://localhost:8050",
+			"type": "string"
+		},
+		{
+			"key": "id_acceso",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "llave_publica",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "llave_privada",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "url_usuarios",
+			"value": "http://localhost:8001",
+			"type": "string"
+		},
+		{
+			"key": "url_transacciones",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,53 @@
+# Core
+Django==4.1
+random-object-id==2.0.0
+wheel
+pypika==0.48.9
+django-configurations==2.2
+gunicorn==20.1.0
+pre-commit==2.17.0
+requests==2.26.0
+Unipath==1.1
+django-extensions >= 3.2.3
+django-tastypie >= 0.14.6
+django-redis==5.4.0
+pydantic==2.9.2
+pymongo==4.6.2
+shortuuid >= 1.0.11
+django-fsm
+
+# For the persistence stores
+# uWSGI>=2.0.19.1,<2.1
+
+# Model Tools
+django-model-utils==4.1.1
+django_unique_upload==0.2.1
+
+
+# Rest apis
+djangorestframework==3.14.0
+Markdown==3.3.4
+django-filter==2.4.0
+
+# Developer Tools
+ipdb==0.13.9
+ipython==7.25.0
+flake8==3.9.2
+
+# Testing
+mock==4.0.3
+factory-boy==3.2.0
+coverage==5.5
+
+# Static and Media Storage
+django-storages==1.11.1
+boto3==1.18.5
+django-environ==0.4.5
+
+# Cryptography
+cffi==1.16.0
+cryptography==41.0.7
+pycparser==2.21
+setuptools>=61.0
+python-gnupg==0.4.9
+django-cors-headers

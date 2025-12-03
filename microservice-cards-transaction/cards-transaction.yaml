@@ -1,0 +1,304 @@
+openapi: 3.0.3
+info:
+  title: Transactions Service API
+  version: 1.0.0
+  description: API para procesar pagos, recargar fondos y buscar transacciones.
+
+servers:
+  - url: http://localhost:8000/cards/transactions/v1
+    description: Local ONLY
+
+paths:
+  /payments:
+    post:
+      summary: Procesar un nuevo pago
+      tags:
+        - Transactions
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: x-id-acceso
+          in: header
+          required: true
+          schema:
+            type: string
+          description: Identificador de las llaves RSA utilizadas para encriptar los campos sensibles
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PagoRequest'
+      responses:
+        '201':
+          description: Transacción procesada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagoResponse'
+        '400':
+          description: Datos inválidos o malformados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /reloads:
+    put:
+      summary: Añadir fondos de prueba a una tarjeta
+      tags:
+        - Transactions
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: x-id-acceso
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecargaRequest'
+      responses:
+        '200':
+          description: Fondos añadidos exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecargaResponse'
+        '204':
+          description: Tarjeta no encontrada
+        '400':
+          description: Solicitud inválida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /validate/{idTrasaccion}:
+    get:
+      summary: Buscar transacciones por múltiples filtros combinables
+      tags:
+        - Transactions
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: x-id-acceso
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: idTransaccion
+          in: path
+          required: true
+          schema:
+            type: string    
+      responses:
+        '200':
+          description: Resultados encontrados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultadoBusqueda'
+        '204':
+          description: transaccion no encontrada.        
+        '400':
+          description: Filtros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error en búsqueda
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    PagoRequest:
+      type: object
+      properties:
+        idEmisor:
+         type: integer
+         description: >-
+          Identifiador del emisor
+          Valores posibles:
+           - 1: VISA
+           - 2: MASTERCARD
+           - 3: AMEX
+           - 4: CARNET
+         enum: [1, 2, 3, 4]
+         example: 1
+        numeroTarjeta:
+          type: string
+          description: >-
+           Número de tarjeta de 16 digitos
+             `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: 932029583475846474
+        mesCaducidad:
+          type: string
+          description:  >-
+            Mes de venciminto de la tarjeta en dos digitos
+             `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "07"
+        añoCaducidad:
+          type: string
+          description: >-
+            Año de vencimiento en formato 4 digitos
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "2034"
+        cvv:
+          type: string
+          description: >-
+           Código de seguridad CVV de la tarjeta.
+           `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "456"
+        nombreCompleto:
+          type: string
+          description: >- 
+           Nombre del titular de la Tarjeta.
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: Joel Mendez
+        direccionFacturacion:
+          type: string
+          description: >-
+            Dirección de envio de facturacion de la tarjeta
+            `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "Calle Ahuehuete mz233 cs4, colonia Miguel Hidalgo cdmx"
+        monto:
+          type: string
+          description: >- 
+           Monto a cobrar en pesos mexicanos formato de dos decimales
+           `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "899.23"
+
+    PagoResponse:
+      type: object
+      properties:
+        idTransaccion:
+          type: string
+          description: >-
+           Identificador de la transaccion
+           `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "23423452345324"
+        idEstatus:
+          type: integer
+          description: >-
+           Identificador del estado de la transaccion.
+           - 1: PENDIENTE
+           - 2: RECHAZADA
+           - 3: CANCELADA
+           - 4: APROBADA
+          enum: [1, 2, 3, 4]
+          example: 4
+        fechaHoraTransaccion:
+          type: string
+          description: >-
+           Fecha y hora de la transaccion.
+           `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "2023-08-24T00:13:44.493Z"
+        monto:
+          type: string
+          description: >- 
+           Monto cobrado en formato con dos decimales
+           `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "894.00"
+        destinatario:
+          type: string
+          description: >- 
+           Email o identificador del receptor
+            `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "example@test.com"
+
+    RecargaRequest:
+      type: object
+      properties:
+       numeroTarjeta:
+          type: string
+          description: >-
+           Número de tarjeta de 16 digitos
+             `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: 932029583475846474
+       monto:
+          type: string
+          description: >- 
+           Monto a Añadir en pesos mexicanos formato de dos decimales
+           `Importante: Cifre el valor de este campo con la llave pública (accesoPublico) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "300.00"
+
+    RecargaResponse:
+      type: object
+      properties:
+        mensaje:
+          type: string
+          example: Operación exitosa
+        idTransaccion:
+          type: string
+          description: >-
+           Identificador de la transaccion
+            `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "23423452345324"
+
+    ResultadoBusqueda:
+      type: object
+      properties:
+        mensaje:
+          type: string
+          example: Operación exitosa
+        idTransaccion:
+          type: string
+          description: >-
+           Identificador de la transaccion
+            `Importante: Descifre el valor de este campo con la llave privada (accesoPrivado) obtenida del api de seguridad con el cifrado RSA/ECB/OAEPWithSHA-256AndMGF1Padding encoding UTF-8`
+          example: "23423452345324"
+
+    ErrorResponse:
+      type: object
+      properties:
+        mensaje:
+          type: string
+          example: Error en la solicitud
+        detalles:
+          type: string
+          example: Validación fallida o parámetros inválidos

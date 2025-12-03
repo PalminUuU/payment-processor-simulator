@@ -1,0 +1,128 @@
+openapi: 3.0.3
+info:
+  title: Security Service API
+  version: 1.0.0
+  description: API para generar y validar llaves de cifrado (RSA-AOEP y AES).
+
+servers:
+  - url: http://localhost:8050/cards/security/v1
+    description: Local ONLY
+
+paths:
+  /llaves:
+    get:
+      summary: Generar nuevas llaves de acceso
+      tags:
+        - llaves
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Llaves generadas exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LlavesResponse'
+        '400':
+          description: Solicitud inválida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /llaves/{idAcceso}:
+    get:
+      summary: Validar si un conjunto de llaves sigue activo
+      tags:
+        - llaves
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: idAcceso
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Llaves válidas encontradas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LlavesResponse'
+        '400':
+          description: Parámetro idAcceso inválido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: No autorizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error al validar la llave
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    Bearer:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: >
+        Para acceder a la API se debe pasar un token válido en todas las consultas.
+        La siguiente sintaxis se debe utilizar en el encabezado 'Authorization':
+        Bearer: 2zzLJmBAtTNIU8nF8e8XbmDvaN
+  schemas:
+    LlavesResponse:
+      type: object
+      properties:
+        mensaje:
+          type: string
+          example: Operación exitosa
+        resultado:
+          type: object
+          properties:
+            idAcceso:
+              type: string
+              example: 68821f16363986000a54c45b
+            accesoPublico:
+              type: string
+              example: MIIBIjANBgkqhkiG9w0BAQ......
+            accesoPrivado:
+              type: string
+              example: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDez3JAus/...
+            accesoSimetrico:
+              type: string
+              example: DVzGkcBt2oOJZ9pusBrMHkRC9lpW0np1aZTVj4rloh4=
+            codigoAutentificacionHash:
+              type: string
+              example: 4o5Ti042QlFQUDn4tOZIiw==
+
+    ErrorResponse:
+      type: object
+      properties:
+        mensaje:
+          type: string
+          example: Error al procesar la solicitud
+        detalles:
+          type: string
+          example: El idAcceso no fue proporcionado o es inválido.

@@ -1,0 +1,68 @@
+/* src/pages/PaymentPage.css */
+.payment-container {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #ff9966, #ff5e62);
+  }
+  
+  .payment-form {
+    background-color: white;
+    padding: 2rem 3rem;
+    border-radius: 10px;
+    box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.2);
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .payment-form h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .user-email {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  
+  .payment-form input {
+    margin-bottom: 1rem;
+    padding: 0.7rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  .expiry-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .expiry-row input {
+    flex: 1;
+  }
+  .payment-form button {
+    background-color: #ff5e62;
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .payment-form button:hover {
+    background-color: #e14e50;
+  }
+  
+  .msg {
+    text-align: center;
+    margin-top: 1rem;
+    color: green;
+  }

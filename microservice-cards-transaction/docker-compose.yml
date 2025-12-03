@@ -1,0 +1,33 @@
+version: '3.7'
+services:
+  web:
+    restart: always
+    env_file:
+    - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: >
+      bash -c "python3 manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./:/code
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    networks:
+      - local-dev
+  redis:
+    image: redis/redis-stack-server:latest
+    volumes:
+      - redis-data:/data
+    networks:
+      - local-dev  
+
+volumes:
+  static_files: {}
+  redis-data: {}
+
+networks:
+  local-dev:
+    external: true

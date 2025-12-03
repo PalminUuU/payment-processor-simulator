@@ -1,0 +1,76 @@
+services:
+  mongoA1:
+    hostname: mongoA1
+    image: mongo:latest
+    expose:
+      - 27017
+    ports:
+      - "27117:27017"  # Puerto externo distinto
+    volumes:
+      - mongoA1_data:/data/db
+    networks:
+      - local-dev
+    restart: on-failure
+    command: mongod --replSet rsAlt --bind_ip 0.0.0.0
+
+  mongoA2:
+    hostname: mongoA2
+    image: mongo:latest
+    expose:
+      - 27017
+    ports:
+      - "27118:27017"
+    volumes:
+      - mongoA2_data:/data/db
+    networks:
+      - local-dev
+    restart: always
+    command: mongod --replSet rsAlt --bind_ip 0.0.0.0
+
+  mongoA3:
+    hostname: mongoA3
+    image: mongo:latest
+    expose:
+      - 27017
+    ports:
+      - "27119:27017"
+    volumes:
+      - mongoA3_data:/data/db
+    networks:
+      - local-dev
+    restart: always
+    command: mongod --replSet rsAlt --bind_ip 0.0.0.0
+
+  mongo-setup-alt:
+    image: mongo:latest
+    networks:
+      - local-dev
+    depends_on:
+      - mongoA1
+      - mongoA2
+      - mongoA3
+    volumes:
+      - ./initiate_replica.sh:/initiate_replica.sh
+    command: >
+        bash /initiate_replica.sh mongoA1:27017
+
+  mongo-verifier-alt:
+    image: mongo:latest
+    networks:
+      - local-dev
+    depends_on:
+      - mongoA1
+      - mongoA2
+      - mongoA3
+    command: tail -f /dev/null
+    stdin_open: true
+    tty: true
+
+volumes:
+  mongoA1_data: {}
+  mongoA2_data: {}
+  mongoA3_data: {}
+
+networks:
+  local-dev:
+    external: true
